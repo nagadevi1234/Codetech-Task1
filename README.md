@@ -1,3 +1,4 @@
+
 COMPANY : CODTECH IT SOLUTIONS
 
 NAME : Yarramneedi Veera venkata satya Nagadevi 
@@ -20,4 +21,5 @@ The system takes a long text or article as input and processes it using a pre-tr
 
 ouput:
 
-<img width="1080" height="2392" alt="1000062986" src="https://github.com/user-attachments/assets/8524feb4-b91e-4d1d-b882-849a40bf140d" />
+<img width="1080" height="176" alt="1000063000" src="https://github.com/user-attachments/assets/aa19ab70-bb01-40ed-9d83-bb25d9e33774" />
+
