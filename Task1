@@ -1,0 +1,41 @@
+import nltk
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize, sent_tokenize
+import heapq
+
+# Download required data (run once)
+nltk.download('punkt')
+nltk.download('stopwords')
+
+# Input text
+text = """Artificial Intelligence is a branch of computer science that aims to create machines that can perform tasks that require human intelligence. 
+These tasks include learning, reasoning, problem-solving, perception, and language understanding. 
+AI is widely used in various fields such as healthcare, education, finance, and transportation. 
+With the growth of technology, AI is becoming more powerful and useful in everyday life."""
+
+# Step 1: Clean text
+stop_words = set(stopwords.words("english"))
+words = word_tokenize(text)
+
+# Step 2: Calculate word frequency
+word_freq = {}
+for word in words:
+    if word.lower() not in stop_words and word.isalnum():
+        word_freq[word] = word_freq.get(word, 0) + 1
+
+# Step 3: Score sentences
+sentences = sent_tokenize(text)
+sentence_scores = {}
+
+for sent in sentences:
+    for word in word_tokenize(sent.lower()):
+        if word in word_freq:
+            sentence_scores[sent] = sentence_scores.get(sent, 0) + word_freq[word]
+
+# Step 4: Get top sentences (summary)
+summary_sentences = heapq.nlargest(2, sentence_scores, key=sentence_scores.get)
+summary = " ".join(summary_sentences)
+
+# Output
+print("Original Text:\n", text)
+print("\nSummary:\n", summary)
